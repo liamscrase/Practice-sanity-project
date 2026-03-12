@@ -1,4 +1,4 @@
-import {defineField, defineType} from 'sanity'
+import { defineField, defineType } from 'sanity'
 
 /**
  * Recipe schema.  Define and edit the fields for the 'recipe' content type.
@@ -26,8 +26,8 @@ export default defineType({
       },
     }),
     defineField({
-      name: 'description',
-      title: 'Description',
+      name: 'excerpt',
+      title: 'Excerpt',
       type: 'text',
       rows: 4,
     }),
@@ -38,29 +38,49 @@ export default defineType({
       options: {
         hotspot: true,
       },
-			fields: [
-				defineField({
-					name: 'alt',
-					title: 'Describe this image',
-					type: 'string',
-				}),
-			],
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Alternative text',
+          type: 'string',
+        }),
+      ],
     }),
     defineField({
-      name: 'body',
-      title: 'Body',
+      name: 'prepTime',
+      title: 'Preparation Time',
+      type: 'number',
+    }),
+    defineField({
+      name: 'cookTime',
+      title: 'Cooking Time',
+      type: 'number',
+    }),
+    defineField({
+      name: 'servings',
+      title: 'Servings',
+      type: 'number',
+    }),
+    defineField({
+      name: 'category',
+      type: 'reference',
+      to: [{ type: 'category' }],
+    }),
+    defineField({
+      name: 'steps',
+      title: 'Method',
       type: 'blockContent',
     }),
   ],
   preview: {
     select: {
       title: 'title',
-      author: 'author.name',
       media: 'mainImage',
+      prepTime: 'prepTime',
     },
     prepare(selection) {
-      const {author} = selection
-      return {...selection, subtitle: author && `by ${author}`}
+      const { prepTime } = selection
+      return { ...selection, subtitle: prepTime && `${prepTime} min prep` }
     },
   },
 })
