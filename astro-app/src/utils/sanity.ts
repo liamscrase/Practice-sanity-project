@@ -28,6 +28,7 @@ export interface Post {
   body: PortableTextBlock[];
 }
 
+
 export async function getRecipes(): Promise<Recipe[]> {
   return await sanityClient.fetch(
     groq`*[_type == "recipe" && defined(slug.current)] | order(_createdAt desc)`
@@ -50,5 +51,8 @@ export interface Recipe {
   slug: Slug;
   excerpt?: string;
   mainImage?: ImageAsset & { alt?: string };
-  body: PortableTextBlock[];
+  prepTime?: number;
+  cookTime?: number;
+  servings?: number;
+  method: PortableTextBlock[];
 }

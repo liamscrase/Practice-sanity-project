@@ -67,7 +67,7 @@ export default defineType({
       to: [{ type: 'category' }],
     }),
     defineField({
-      name: 'steps',
+      name: 'method',
       title: 'Method',
       type: 'blockContent',
     }),
